@@ -1,0 +1,242 @@
+# Dependencies
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Runtime data
+pids
+*.pid
+*.seed
+*.pid.lock
+
+# Coverage directory used by tools like istanbul
+coverage/
+*.lcov
+
+# nyc test coverage
+.nyc_output
+
+# Grunt intermediate storage (https://gruntjs.com/creating-plugins#storing-task-files)
+.grunt
+
+# Bower dependency directory (https://bower.io/)
+bower_components
+
+# node-waf configuration
+.lock-wscript
+
+# Compiled binary addons (https://nodejs.org/api/addons.html)
+build/Release
+
+# Dependency directories
+jspm_packages/
+
+# TypeScript cache
+*.tsbuildinfo
+
+# Optional npm cache directory
+.npm
+
+# Optional eslint cache
+.eslintcache
+
+# Optional stylelint cache
+.stylelintcache
+
+# Microbundle cache
+.rpt2_cache/
+.rts2_cache_cjs/
+.rts2_cache_es/
+.rts2_cache_umd/
+
+# Optional REPL history
+.node_repl_history
+
+# Output of 'npm pack'
+*.tgz
+
+# Yarn Integrity file
+.yarn-integrity
+
+# dotenv environment variable files
+.env
+.env.development.local
+.env.test.local
+.env.production.local
+.env.local
+
+# parcel-bundler cache (https://parceljs.org/)
+.cache
+.parcel-cache
+
+# Next.js build output
+.next
+out/
+
+# Nuxt.js build / generate output
+.nuxt
+dist
+
+# Gatsby files
+.cache/
+public
+
+# Vuepress build output
+.vuepress/dist
+
+# Serverless directories
+.serverless/
+
+# FuseBox cache
+.fusebox/
+
+# DynamoDB Local files
+.dynamodb/
+
+# TernJS port file
+.tern-port
+
+# Stores VSCode versions used for testing VSCode extensions
+.vscode-test
+
+# yarn v2
+.yarn/cache
+.yarn/unplugged
+.yarn/build-state.yml
+.yarn/install-state.gz
+.pnp.*
+
+# ===== Next.js Client (@client/) =====
+client/.next/
+client/out/
+client/build/
+client/.env*.local
+client/node_modules/
+
+# ===== MCP Server (@mcp/) =====
+mcp/dist/
+mcp/build/
+mcp/node_modules/
+mcp/.env
+mcp/.env.local
+mcp/.env.development.local
+mcp/.env.test.local
+mcp/.env.production.local
+
+# ===== Python Agent (@agent/) =====
+agent/__pycache__/
+agent/*/__pycache__/
+agent/*/*/__pycache__/
+agent/*.py[cod]
+agent/*$py.class
+agent/*.so
+agent/.Python
+agent/build/
+agent/develop-eggs/
+agent/dist/
+agent/downloads/
+agent/eggs/
+agent/.eggs/
+agent/lib/
+agent/lib64/
+agent/parts/
+agent/sdist/
+agent/var/
+agent/wheels/
+agent/share/python-wheels/
+agent/*.egg-info/
+agent/.installed.cfg
+agent/*.egg
+agent/MANIFEST
+agent/.pytest_cache/
+agent/.coverage
+agent/htmlcov/
+agent/.tox/
+agent/.nox/
+agent/.coverage.*
+agent/.cache
+agent/nosetests.xml
+agent/coverage.xml
+agent/*.cover
+agent/*.py,cover
+agent/.hypothesis/
+agent/.pytest_cache/
+agent/cover/
+agent/.mypy_cache/
+agent/.dmypy.json
+agent/dmypy.json
+agent/.pyre/
+agent/.pytype/
+agent/.cython/
+agent/.venv
+agent/venv/
+agent/ENV/
+agent/env/
+agent/.env
+agent/.env.local
+agent/.env.development.local
+agent/.env.test.local
+agent/.env.production.local
+
+# ===== IDE and Editor Files =====
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# ===== OS Generated Files =====
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# ===== Logs =====
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# ===== Temporary Files =====
+*.tmp
+*.temp
+.cache/
+.temp/
+
+# ===== Database Files =====
+*.db
+*.sqlite
+*.sqlite3
+
+# ===== Backup Files =====
+*.bak
+*.backup
+*.old
+
+# ===== Security Files =====
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+
+# ===== Configuration Files with Sensitive Data =====
+config.json
+secrets.json
+credentials.json 

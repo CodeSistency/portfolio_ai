@@ -1,0 +1,540 @@
+{
+  "personal_info": {
+    "id": "1",
+    "name": "José Pérez",
+    "email": "valero.joze@yahoo.com",
+    "phone": "+58 4121940547",
+    "linkedin": "linkedin",
+    "github": "CodeSistency",
+    "portfolio": "portfolio",
+    "location": "Venezuela",
+    "summary": "Desarrollador de Android y Web dedicado a impulsar mi carrera. Actualmente destaco en Android, comprometido con el aprendizaje continuo y el crecimiento. Con enfoque disciplinado, absorbo conocimientos rápidamente, adaptándome a las demandas dinámicas de la industria. Ansioso por contribuir a empresas innovadoras, busco un equipo dinámico que fomente el aprendizaje y hacer contribuciones significativas a largo plazo.",
+    "education": {
+      "degree": "Ingeniería Informática",
+      "institution": "Universidad Experimental Rómulo Gallegos",
+      "location": "San Juan de los Morros, Venezuela",
+      "graduation_date": "Febrero 2025"
+    },
+    "languages": {
+      "spanish": "Nativo",
+      "english": "B2-C1"
+    },
+    "created_at": "2025-08-03T13:00:00",
+    "updated_at": "2025-08-03T13:00:00"
+  },
+  "projects": [
+    {
+      "id": "1",
+      "name": "Sistema de reconocimiento de placas de carros (AI)",
+      "description": "Implementé IA para verificar el acceso de vehículos a través de reconocimiento de placas, mejorando la seguridad y el control de acceso, reduciendo las entradas no autorizadas. Desarrollé un sistema para gestionar y controlar el flujo de vehículos, mejorando la eficiencia del tráfico en una zona residencial.",
+      "technologies": ["Python", "AI", "Computer Vision", "OpenCV", "Machine Learning"],
+      "topics": ["AI", "computer vision", "vehicle recognition", "security", "traffic management"],
+      "github_url": null,
+      "live_url": null,
+      "image_url": null,
+      "start_date": "2023-01",
+      "end_date": "2023-12",
+      "institution": "Universidad",
+      "location": "Venezuela",
+      "created_at": "2025-08-03T13:00:00",
+      "updated_at": "2025-08-03T13:00:00"
+    }
+  ],
+  "experience": [
+    {
+      "id": "1",
+      "company": "LatamEarth",
+      "role": "Desarrollador Full Stack",
+      "start_date": "2024-04",
+      "end_date": "2024-10",
+      "location": "Venezuela",
+      "description": "Sistema Administrativo para Seguros Miranda - Desarrollé la interfaz de usuario (frontend) para un sistema administrativo integral, contribuyendo a la optimización de la gestión de pólizas y clientes. Realicé trabajos de backend, incluyendo la creación de endpoints y la configuración de servicios con PM2, para asegurar la correcta comunicación y el despliegue de funcionalidades críticas. Colaboré estrechamente con el equipo para implementar las funcionalidades requeridas por la compañía aseguradora Seguros Miranda, garantizando la eficiencia operativa del sistema.",
+      "technologies": ["JavaScript", "React.js", "Node.js", "Express.js", "PM2", "PostgreSQL"],
+      "created_at": "2025-08-03T13:00:00",
+      "updated_at": "2025-08-03T13:00:00"
+    },
+    {
+      "id": "2",
+      "company": "Sistemas Tecnológicos Alcaraván",
+      "role": "Desarrollador Android",
+      "start_date": "2023-10",
+      "end_date": null,
+      "location": "Venezuela",
+      "description": "Encabecé el desarrollo y mantenimiento de aplicaciones móviles innovadoras: Fragata (aplicación educativa para Android que mejoraba el aprendizaje de matemáticas para más de 500 estudiantes utilizando métodos gráficos y metodología ágil), Consulta Popular (aplicación para Android que automatiza el proceso de conteo de votos para proyectos comunales nacionales, reduciendo los errores manuales en un 90% y procesando más de 1000 votos por hora), y Azulejo (aplicación de control de peajes que permite a los usuarios manejar su saldo y pasar el peaje a través de reconocimiento de placa con IA).",
+      "technologies": ["Kotlin", "Android SDK", "Jetpack Compose", "Firebase", "SQLite"],
+      "created_at": "2025-08-03T13:00:00",
+      "updated_at": "2025-08-03T13:00:00"
+    },
+    {
+      "id": "3",
+      "company": "MGTA",
+      "role": "Desarrollador Web",
+      "start_date": "2024-02",
+      "end_date": "2024-04",
+      "location": "España",
+      "description": "Sistema de gestión odontológica - Desarrollé una aplicación web para gestionar clínicas dentales, sucursales y personal, mejorando la eficiencia operativa y permitiendo la gestión centralizada de pacientes. Permitió a los médicos gestionar los tratamientos de los pacientes de forma eficaz a través de un odontograma basado en la web, mejorando la atención al paciente y el seguimiento del tratamiento.",
+      "technologies": ["React.js", "Node.js", "Express.js", "PostgreSQL", "TypeScript"],
+      "created_at": "2025-08-03T13:00:00",
+      "updated_at": "2025-08-03T13:00:00"
+    }
+  ],
+  "skills": [
+    {
+      "id": "1",
+      "name": "Kotlin",
+      "category": "lenguajes de programación",
+      "level": "expert",
+      "years_of_experience": 2,
+      "created_at": "2025-08-03T13:00:00",
+      "updated_at": "2025-08-03T13:00:00"
+    },
+    {
+      "id": "2",
+      "name": "JavaScript",
+      "category": "lenguajes de programación",
+      "level": "advanced",
+      "years_of_experience": 2,
+      "created_at": "2025-08-03T13:00:00",
+      "updated_at": "2025-08-03T13:00:00"
+    },
+    {
+      "id": "3",
+      "name": "TypeScript",
+      "category": "lenguajes de programación",
+      "level": "advanced",
+      "years_of_experience": 1,
+      "created_at": "2025-08-03T13:00:00",
+      "updated_at": "2025-08-03T13:00:00"
+    },
+    {
+      "id": "4",
+      "name": "Python",
+      "category": "lenguajes de programación",
+      "level": "intermediate",
+      "years_of_experience": 1,
+      "created_at": "2025-08-03T13:00:00",
+      "updated_at": "2025-08-03T13:00:00"
+    },
+    {
+      "id": "5",
+      "name": "Android SDK",
+      "category": "frameworks",
+      "level": "expert",
+      "years_of_experience": 2,
+      "created_at": "2025-08-03T13:00:00",
+      "updated_at": "2025-08-03T13:00:00"
+    },
+    {
+      "id": "6",
+      "name": "Jetpack Compose",
+      "category": "frameworks",
+      "level": "advanced",
+      "years_of_experience": 1,
+      "created_at": "2025-08-03T13:00:00",
+      "updated_at": "2025-08-03T13:00:00"
+    },
+    {
+      "id": "7",
+      "name": "React.js",
+      "category": "frameworks",
+      "level": "advanced",
+      "years_of_experience": 2,
+      "created_at": "2025-08-03T13:00:00",
+      "updated_at": "2025-08-03T13:00:00"
+    },
+    {
+      "id": "8",
+      "name": "React Native",
+      "category": "frameworks",
+      "level": "intermediate",
+      "years_of_experience": 1,
+      "created_at": "2025-08-03T13:00:00",
+      "updated_at": "2025-08-03T13:00:00"
+    },
+    {
+      "id": "9",
+      "name": "Next.js",
+      "category": "frameworks",
+      "level": "intermediate",
+      "years_of_experience": 1,
+      "created_at": "2025-08-03T13:00:00",
+      "updated_at": "2025-08-03T13:00:00"
+    },
+    {
+      "id": "10",
+      "name": "Node.js",
+      "category": "frameworks",
+      "level": "advanced",
+      "years_of_experience": 2,
+      "created_at": "2025-08-03T13:00:00",
+      "updated_at": "2025-08-03T13:00:00"
+    },
+    {
+      "id": "11",
+      "name": "Express.js",
+      "category": "frameworks",
+      "level": "advanced",
+      "years_of_experience": 2,
+      "created_at": "2025-08-03T13:00:00",
+      "updated_at": "2025-08-03T13:00:00"
+    },
+    {
+      "id": "12",
+      "name": "Nest.js",
+      "category": "frameworks",
+      "level": "intermediate",
+      "years_of_experience": 1,
+      "created_at": "2025-08-03T13:00:00",
+      "updated_at": "2025-08-03T13:00:00"
+    },
+    {
+      "id": "13",
+      "name": "GraphQL",
+      "category": "frameworks",
+      "level": "intermediate",
+      "years_of_experience": 1,
+      "created_at": "2025-08-03T13:00:00",
+      "updated_at": "2025-08-03T13:00:00"
+    },
+    {
+      "id": "14",
+      "name": "Streamlit",
+      "category": "frameworks",
+      "level": "intermediate",
+      "years_of_experience": 1,
+      "created_at": "2025-08-03T13:00:00",
+      "updated_at": "2025-08-03T13:00:00"
+    },
+    {
+      "id": "15",
+      "name": "SQLite",
+      "category": "bases de datos",
+      "level": "advanced",
+      "years_of_experience": 2,
+      "created_at": "2025-08-03T13:00:00",
+      "updated_at": "2025-08-03T13:00:00"
+    },
+    {
+      "id": "16",
+      "name": "PostgreSQL",
+      "category": "bases de datos",
+      "level": "advanced",
+      "years_of_experience": 2,
+      "created_at": "2025-08-03T13:00:00",
+      "updated_at": "2025-08-03T13:00:00"
+    },
+    {
+      "id": "17",
+      "name": "MySQL",
+      "category": "bases de datos",
+      "level": "intermediate",
+      "years_of_experience": 1,
+      "created_at": "2025-08-03T13:00:00",
+      "updated_at": "2025-08-03T13:00:00"
+    },
+    {
+      "id": "18",
+      "name": "Firebase",
+      "category": "bases de datos",
+      "level": "advanced",
+      "years_of_experience": 2,
+      "created_at": "2025-08-03T13:00:00",
+      "updated_at": "2025-08-03T13:00:00"
+    },
+    {
+      "id": "19",
+      "name": "MongoDB",
+      "category": "bases de datos",
+      "level": "intermediate",
+      "years_of_experience": 1,
+      "created_at": "2025-08-03T13:00:00",
+      "updated_at": "2025-08-03T13:00:00"
+    },
+    {
+      "id": "20",
+      "name": "LLM",
+      "category": "herramientas de IA",
+      "level": "intermediate",
+      "years_of_experience": 1,
+      "created_at": "2025-08-03T13:00:00",
+      "updated_at": "2025-08-03T13:00:00"
+    },
+    {
+      "id": "21",
+      "name": "IA",
+      "category": "herramientas de IA",
+      "level": "intermediate",
+      "years_of_experience": 1,
+      "created_at": "2025-08-03T13:00:00",
+      "updated_at": "2025-08-03T13:00:00"
+    },
+    {
+      "id": "22",
+      "name": "ADK",
+      "category": "herramientas de IA",
+      "level": "intermediate",
+      "years_of_experience": 1,
+      "created_at": "2025-08-03T13:00:00",
+      "updated_at": "2025-08-03T13:00:00"
+    },
+    {
+      "id": "23",
+      "name": "Ollama",
+      "category": "herramientas de IA",
+      "level": "intermediate",
+      "years_of_experience": 1,
+      "created_at": "2025-08-03T13:00:00",
+      "updated_at": "2025-08-03T13:00:00"
+    },
+    {
+      "id": "24",
+      "name": "LiteLLM",
+      "category": "herramientas de IA",
+      "level": "intermediate",
+      "years_of_experience": 1,
+      "created_at": "2025-08-03T13:00:00",
+      "updated_at": "2025-08-03T13:00:00"
+    },
+    {
+      "id": "25",
+      "name": "Cursor",
+      "category": "herramientas de IA",
+      "level": "intermediate",
+      "years_of_experience": 1,
+      "created_at": "2025-08-03T13:00:00",
+      "updated_at": "2025-08-03T13:00:00"
+    },
+    {
+      "id": "26",
+      "name": "Windsurf",
+      "category": "herramientas de IA",
+      "level": "intermediate",
+      "years_of_experience": 1,
+      "created_at": "2025-08-03T13:00:00",
+      "updated_at": "2025-08-03T13:00:00"
+    },
+    {
+      "id": "27",
+      "name": "Android Studio",
+      "category": "herramientas y plataformas",
+      "level": "expert",
+      "years_of_experience": 2,
+      "created_at": "2025-08-03T13:00:00",
+      "updated_at": "2025-08-03T13:00:00"
+    },
+    {
+      "id": "28",
+      "name": "Visual Studio",
+      "category": "herramientas y plataformas",
+      "level": "advanced",
+      "years_of_experience": 2,
+      "created_at": "2025-08-03T13:00:00",
+      "updated_at": "2025-08-03T13:00:00"
+    },
+    {
+      "id": "29",
+      "name": "Git",
+      "category": "herramientas y plataformas",
+      "level": "advanced",
+      "years_of_experience": 2,
+      "created_at": "2025-08-03T13:00:00",
+      "updated_at": "2025-08-03T13:00:00"
+    },
+    {
+      "id": "30",
+      "name": "GitLab",
+      "category": "herramientas y plataformas",
+      "level": "advanced",
+      "years_of_experience": 2,
+      "created_at": "2025-08-03T13:00:00",
+      "updated_at": "2025-08-03T13:00:00"
+    },
+    {
+      "id": "31",
+      "name": "PM2",
+      "category": "herramientas y plataformas",
+      "level": "intermediate",
+      "years_of_experience": 1,
+      "created_at": "2025-08-03T13:00:00",
+      "updated_at": "2025-08-03T13:00:00"
+    },
+    {
+      "id": "32",
+      "name": "Supabase",
+      "category": "herramientas y plataformas",
+      "level": "intermediate",
+      "years_of_experience": 1,
+      "created_at": "2025-08-03T13:00:00",
+      "updated_at": "2025-08-03T13:00:00"
+    },
+    {
+      "id": "33",
+      "name": "Render",
+      "category": "herramientas y plataformas",
+      "level": "intermediate",
+      "years_of_experience": 1,
+      "created_at": "2025-08-03T13:00:00",
+      "updated_at": "2025-08-03T13:00:00"
+    },
+    {
+      "id": "34",
+      "name": "Railway",
+      "category": "herramientas y plataformas",
+      "level": "intermediate",
+      "years_of_experience": 1,
+      "created_at": "2025-08-03T13:00:00",
+      "updated_at": "2025-08-03T13:00:00"
+    },
+    {
+      "id": "35",
+      "name": "Vercel",
+      "category": "herramientas y plataformas",
+      "level": "intermediate",
+      "years_of_experience": 1,
+      "created_at": "2025-08-03T13:00:00",
+      "updated_at": "2025-08-03T13:00:00"
+    },
+    {
+      "id": "36",
+      "name": "Agile",
+      "category": "metodologías",
+      "level": "advanced",
+      "years_of_experience": 2,
+      "created_at": "2025-08-03T13:00:00",
+      "updated_at": "2025-08-03T13:00:00"
+    },
+    {
+      "id": "37",
+      "name": "Scrum",
+      "category": "metodologías",
+      "level": "advanced",
+      "years_of_experience": 2,
+      "created_at": "2025-08-03T13:00:00",
+      "updated_at": "2025-08-03T13:00:00"
+    }
+  ],
+  "project_summaries": [
+    {
+      "id": "1",
+      "project_name": "Sistema de reconocimiento de placas de carros (AI)",
+      "summary": "Sistema de seguridad implementado en la Universidad que utiliza inteligencia artificial para verificar el acceso de vehículos a través de reconocimiento de placas, mejorando la seguridad y el control de acceso, reduciendo las entradas no autorizadas. El sistema también gestiona y controla el flujo de vehículos, mejorando la eficiencia del tráfico en una zona residencial.",
+      "key_features": [
+        "Reconocimiento de placas con IA",
+        "Control de acceso vehicular",
+        "Gestión de flujo de tráfico",
+        "Sistema de seguridad automatizado"
+      ],
+      "technologies": ["Python", "AI", "Computer Vision", "OpenCV", "Machine Learning"],
+      "created_at": "2025-08-03T13:00:00",
+      "updated_at": "2025-08-03T13:00:00"
+    }
+  ],
+  "code_snippets": [
+    {
+      "id": "1",
+      "project_name": "Sistema de reconocimiento de placas de carros (AI)",
+      "topic": "plate recognition",
+      "snippet": "# Ejemplo de código para reconocimiento de placas\nimport cv2\nimport numpy as np\nfrom tensorflow import keras\n\ndef detect_plate(image):\n    # Preprocesamiento de imagen\n    gray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)\n    # Detección de contornos\n    contours, _ = cv2.findContours(gray, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)\n    # Clasificación de placa\n    for contour in contours:\n        if is_plate_region(contour):\n            return extract_plate_text(contour)\n    return None",
+      "language": "python",
+      "description": "Código base para el sistema de reconocimiento de placas vehiculares utilizando OpenCV y machine learning",
+      "created_at": "2025-08-03T13:00:00",
+      "updated_at": "2025-08-03T13:00:00"
+    }
+  ],
+  "cv_downloads": [],
+  "portfolio_last_updated": "2025-08-03T13:00:00",
+  "cv": {
+    "id": "1",
+    "personal_info": {
+      "name": "José Pérez",
+      "phone": "+58 4121940547",
+      "email": "valero.joze@yahoo.com",
+      "linkedin": "linkedin",
+      "github": "CodeSistency",
+      "portfolio": "portfolio"
+    },
+    "summary": "Desarrollador de Android y Web dedicado a impulsar mi carrera. Actualmente destaco en Android, comprometido con el aprendizaje continuo y el crecimiento. Con enfoque disciplinado, absorbo conocimientos rápidamente, adaptándome a las demandas dinámicas de la industria. Ansioso por contribuir a empresas innovadoras, busco un equipo dinámico que fomente el aprendizaje y hacer contribuciones significativas a largo plazo.",
+    "experience": [
+      {
+        "company": "LatamEarth",
+        "location": "Venezuela",
+        "period": "Abril 2024 – Octubre 2024",
+        "role": "Desarrollador Full Stack",
+        "project": "Sistema Administrativo para Seguros Miranda",
+        "description": [
+          "Desarrollé la interfaz de usuario (frontend) para un sistema administrativo integral, contribuyendo a la optimización de la gestión de pólizas y clientes.",
+          "Realicé trabajos de backend, incluyendo la creación de endpoints y la configuración de servicios con PM2, para asegurar la correcta comunicación y el despliegue de funcionalidades críticas.",
+          "Colaboré estrechamente con el equipo para implementar las funcionalidades requeridas por la compañía aseguradora Seguros Miranda, garantizando la eficiencia operativa del sistema."
+        ]
+      },
+      {
+        "company": "Sistemas Tecnológicos Alcaraván",
+        "location": "Venezuela",
+        "period": "Octubre 2023 – Presente",
+        "role": "Desarrollador Android",
+        "projects": [
+          {
+            "name": "Fragata: Aplicación móvil",
+            "description": "Encabecé el desarrollo y mantenimiento de una innovadora aplicación educativa para Android que mejoraba el aprendizaje de matemáticas para más de 500 estudiantes utilizando métodos gráficos y metodología ágil."
+          },
+          {
+            "name": "Consulta Popular: Aplicación móvil",
+            "description": "Desarrollé una aplicación para Android que automatiza el proceso de conteo de votos para proyectos comunales nacionales, reduciendo los errores manuales en un 90% y procesando más de 1000 votos por hora."
+          },
+          {
+            "name": "Azulejo: Aplicación móvil",
+            "description": "Desarrollé una aplicación de control de peajes que permite a los usuarios manejar su saldo y pasar el peaje a través de reconocimiento de placa con IA."
+          }
+        ]
+      },
+      {
+        "company": "MGTA",
+        "location": "España",
+        "period": "Febrero 2024 – Abril 2024",
+        "role": "Desarrollador Web",
+        "project": "Sistema de gestión odontológica: Sistema Web",
+        "description": [
+          "Desarrollé una aplicación web para gestionar clínicas dentales, sucursales y personal, mejorando la eficiencia operativa y permitiendo la gestión centralizada de pacientes.",
+          "Permitió a los médicos gestionar los tratamientos de los pacientes de forma eficaz a través de un odontograma basado en la web, mejorando la atención al paciente y el seguimiento del tratamiento."
+        ]
+      }
+    ],
+    "skills": {
+      "Lenguajes de Programación": ["Kotlin", "JavaScript", "Typescript", "Python"],
+      "Frameworks/Librerías": ["Android SDK", "Jetpack Compose", "React.js", "React Native", "Next.js", "Node.js", "Express.js", "Nest.js", "GraphQL", "Streamlit"],
+      "Bases de Datos": ["SQLite", "Postgres", "MySQL", "Firebase", "MongoDB"],
+      "Herramientas de IA": ["LLM", "IA", "ADK", "Ollama", "LiteLLM", "Cursor", "Windsurf"],
+      "Herramientas y Plataformas": ["Android Studio", "Visual studio", "Git", "Gitlab", "PM2", "Firebase", "Supabase", "Render", "Railway", "Vercel"],
+      "Metodologías": ["Agile", "Scrum"]
+    },
+    "projects": [
+      {
+        "name": "Sistema de reconocimiento de placas de carros (AI)",
+        "institution": "Universidad",
+        "location": "Venezuela",
+        "description": [
+          "Implementé IA para verificar el acceso de vehículos a través de reconocimiento de placas, mejorando la seguridad y el control de acceso, reduciendo las entradas no autorizadas.",
+          "Desarrollé un sistema para gestionar y controlar el flujo de vehículos, mejorando la eficiencia del tráfico en una zona residencial."
+        ]
+      }
+    ],
+    "education": {
+      "degree": "Ingeniería Informática",
+      "institution": "Universidad Experimental Rómulo Gallegos",
+      "location": "San Juan de los Morros, Venezuela",
+      "graduation_date": "Febrero 2025"
+    },
+    "languages": [
+      {
+        "language": "Español",
+        "level": "Nativo"
+      },
+      {
+        "language": "Inglés",
+        "level": "B2-C1"
+      }
+    ],
+    "created_at": "2025-08-03T13:00:00",
+    "updated_at": "2025-08-03T13:00:00"
+  }
+} 
