@@ -18,7 +18,7 @@ export const EventTimeline: React.FC<{ events: ParsedEvent[]; className?: string
     <div className={`space-y-4 ${className}`}>
       {events.map((event, index) => (
         <div key={`${event.id}-${index}`} className="relative">
-          <EventComponentFactory.createComponent event={event} />
+          {EventComponentFactory.createComponent(event)}
         </div>
       ))}
     </div>
@@ -62,7 +62,7 @@ export const GroupedEventTimeline: React.FC<{ events: ParsedEvent[]; className?:
           <div className="p-4 space-y-3">
             {groupEvents.map((event, index) => (
               <div key={`${event.id}-${index}`} className="relative">
-                <EventComponentFactory.createComponent event={event} />
+                {EventComponentFactory.createComponent(event)}
               </div>
             ))}
           </div>
@@ -104,7 +104,7 @@ export const CompactEventTimeline: React.FC<{ events: ParsedEvent[]; className?:
     <div className={`space-y-4 ${className}`}>
       {relevantEvents.map((event, index) => (
         <div key={`${event.id}-${index}`} className="relative">
-          <EventComponentFactory.createComponent event={event} />
+          {EventComponentFactory.createComponent(event)}
         </div>
       ))}
     </div>
@@ -114,6 +114,8 @@ export const CompactEventTimeline: React.FC<{ events: ParsedEvent[]; className?:
 // Interactive Event Timeline - Allows collapsing/expanding groups
 export const InteractiveEventTimeline: React.FC<{ events: ParsedEvent[]; className?: string }> = ({ events, className = '' }) => {
   const [collapsedGroups, setCollapsedGroups] = React.useState<Set<string>>(new Set());
+
+  console.log('InteractiveEventTimeline - received events:', events);
 
   if (!events || events.length === 0) {
     return (
@@ -192,7 +194,7 @@ export const InteractiveEventTimeline: React.FC<{ events: ParsedEvent[]; classNa
               <div className="p-4 space-y-3">
                 {groupEvents.map((event, index) => (
                   <div key={`${event.id}-${index}`} className="relative">
-                    <EventComponentFactory.createComponent event={event} />
+                    {EventComponentFactory.createComponent(event)}
                   </div>
                 ))}
               </div>

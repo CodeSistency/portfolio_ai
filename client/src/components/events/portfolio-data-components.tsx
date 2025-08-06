@@ -191,7 +191,10 @@ const PersonalInfoCard: React.FC<{ personalInfo: PersonalInfoData }> = ({ person
 // Projects Component
 export const ProjectsComponent: React.FC<{ event: ParsedEvent }> = ({ event }) => {
   const toolData = event.data.toolData;
-  if (!toolData || toolData.status === 'error') return null;
+  
+  if (!toolData || toolData.status === 'error') {
+    return null;
+  }
   
   const projects = toolData.projects || [];
   const filterInfo = toolData.filter_info;

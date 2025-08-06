@@ -9,8 +9,11 @@ import { useMemo } from 'react';
 
 export const MessageBubble: React.FC<{ message: ChatMessage }> = ({ message }) => {
   const parsedEvents = useMemo(() => {
+    console.log('MessageBubble - message.events:', message.events);
     if (message.events && message.events.length > 0) {
-      return EventParser.parseEvents(message.events);
+      const parsed = EventParser.parseEvents(message.events);
+      console.log('MessageBubble - parsed events:', parsed);
+      return parsed;
     }
     return [];
   }, [message.events]);
@@ -34,17 +37,21 @@ export const MessageBubble: React.FC<{ message: ChatMessage }> = ({ message }) =
         
         {/* Message Content */}
         <div className="space-y-3">
-          {/* Show rich events if available */}
-          {parsedEvents.length > 0 ? (
-            <InteractiveEventTimeline events={parsedEvents} />
-          ) : (
-            /* Fallback to text content */
+          {/* Always show text content if available */}
+          {message.content && message.content.trim() && (
             <div className="prose prose-sm max-w-none">
               <p className={`leading-relaxed whitespace-pre-wrap ${
                 isAssistant ? 'text-gray-800' : 'text-white'
               }`}>
                 {message.content}
               </p>
+            </div>
+          )}
+          
+          {/* Show rich events if available */}
+          {parsedEvents.length > 0 && (
+            <div className="mt-4">
+              <InteractiveEventTimeline events={parsedEvents} />
             </div>
           )}
         </div>

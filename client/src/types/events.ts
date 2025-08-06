@@ -13,23 +13,23 @@ export type EventType =
   | 'project_summary'
   | 'recruiter_question';
 
-// Tool Response Types based on the Python tools
+// Tool Response Types based on the actual tool names from MCP
 export type ToolResponseType =
-  | 'get_projects_tool'
-  | 'get_experience_tool'
-  | 'get_skills_tool'
-  | 'get_personal_info_tool'
-  | 'download_cv_tool'
-  | 'cv_preview_tool' // New CV preview tool
-  | 'get_cv_tool' // New complete CV tool
-  | 'summarize_project_tool'
-  | 'show_code_snippet_tool'
-  | 'ask_recruiter_question_tool'
-  | 'add_project_tool'
-  | 'add_experience_tool'
-  | 'add_skill_tool'
-  | 'update_personal_info_tool'
-  | 'get_portfolio_summary_tool';
+  | 'get_projects'
+  | 'get_experience'
+  | 'get_skills'
+  | 'get_personal_info'
+  | 'download_cv'
+  | 'cv_preview' // New CV preview tool
+  | 'get_cv' // New complete CV tool
+  | 'summarize_project'
+  | 'show_code_snippet'
+  | 'ask_recruiter_question'
+  | 'add_project'
+  | 'add_experience'
+  | 'add_skill'
+  | 'update_personal_info'
+  | 'get_portfolio_summary';
 
 // Parsed Event Interface
 export interface ParsedEvent {
