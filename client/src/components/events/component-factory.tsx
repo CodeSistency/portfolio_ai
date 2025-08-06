@@ -36,6 +36,9 @@ import {
 // Import CV components
 import { CVComponent } from './cv-components';
 
+// Import state update component
+import { StateUpdateComponent } from './state-update-component';
+
 // Default component for unhandled event types
 const DefaultEventComponent: React.FC<{ event: ParsedEvent }> = ({ event }) => {
   const availableToolTypes = EventComponentFactory.getAvailableToolTypes();
@@ -79,7 +82,7 @@ export class EventComponentFactory {
     tool_response: ToolResponseComponent,
     text_response: TextResponseComponent,
     error_response: ErrorResponseComponent,
-    state_update: DefaultEventComponent, // TODO: Implement state update component
+    state_update: StateUpdateComponent,
     portfolio_data: DefaultEventComponent, // TODO: Implement portfolio data component
     cv_download: CVDownloadComponent,
     code_snippet: CodeSnippetComponent,
