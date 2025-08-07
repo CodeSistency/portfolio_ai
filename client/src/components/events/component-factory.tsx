@@ -71,6 +71,7 @@ const DefaultEventComponent: React.FC<{ event: ParsedEvent }> = ({ event }) => {
       <pre className="text-xs text-gray-600 overflow-x-auto">
         {JSON.stringify(event.data, null, 2)}
       </pre>
+      
     </div>
   );
 };
