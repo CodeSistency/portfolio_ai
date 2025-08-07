@@ -224,3 +224,33 @@ export class ChatStorage {
     }
   }
 } 
+
+// Detailed View Settings
+export const DetailedViewStorage = {
+  getDetailedView: (): boolean => {
+    if (typeof window === 'undefined') return false;
+    try {
+      const stored = localStorage.getItem('detailed-view');
+      return stored ? JSON.parse(stored) : false;
+    } catch (error) {
+      console.error('Error reading detailed view setting:', error);
+      return false;
+    }
+  },
+
+  setDetailedView: (enabled: boolean): void => {
+    if (typeof window === 'undefined') return;
+    try {
+      localStorage.setItem('detailed-view', JSON.stringify(enabled));
+    } catch (error) {
+      console.error('Error saving detailed view setting:', error);
+    }
+  },
+
+  toggleDetailedView: (): boolean => {
+    const current = DetailedViewStorage.getDetailedView();
+    const newValue = !current;
+    DetailedViewStorage.setDetailedView(newValue);
+    return newValue;
+  }
+}; 

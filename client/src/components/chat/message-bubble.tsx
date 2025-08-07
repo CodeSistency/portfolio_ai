@@ -6,6 +6,7 @@ import { EventParser } from '@/lib/event-parser';
 import { InteractiveEventTimeline } from '@/components/events/event-timeline';
 import { ParsedEvent } from '@/types/events';
 import { useMemo } from 'react';
+import { User, Sparkles } from 'lucide-react';
 
 export const MessageBubble: React.FC<{ message: ChatMessage }> = ({ message }) => {
   const parsedEvents = useMemo(() => {
@@ -21,32 +22,39 @@ export const MessageBubble: React.FC<{ message: ChatMessage }> = ({ message }) =
   const isAssistant = message.role === 'assistant';
 
   return (
-    <div className={`flex ${isAssistant ? 'justify-start' : 'justify-end'} mb-4`}>
-      <div className={`max-w-[80%] rounded-lg px-4 py-3 ${
-        isAssistant 
-          ? 'bg-gray-100 text-gray-900' 
-          : 'bg-blue-600 text-white'
-      }`}>
+    <div className={`flex ${isAssistant ? 'justify-start' : 'justify-end'} mb-6 fade-in`}>
+      <div className={`max-w-[80%] ${isAssistant ? 'glass-ai' : 'glass-user'} p-4 glass-hover`}>
         {/* Message Header */}
-        <div className={`flex items-center justify-between mb-2 text-xs ${
-          isAssistant ? 'text-gray-500' : 'text-blue-100'
+        <div className={`flex items-center justify-between mb-3 text-xs ${
+          isAssistant ? 'text-white/60' : 'text-white/50'
         }`}>
-          <span className="font-medium capitalize">{message.role}</span>
+          <div className="flex items-center gap-2">
+            {isAssistant ? (
+              <div className="w-6 h-6 rounded-full bg-gradient-to-br from-blue-400 to-purple-500 flex items-center justify-center">
+                <Sparkles className="w-3 h-3 text-white" />
+              </div>
+            ) : (
+              <div className="w-6 h-6 rounded-full bg-gradient-to-br from-gray-400 to-gray-600 flex items-center justify-center">
+                <User className="w-3 h-3 text-white" />
+              </div>
+            )}
+            <span className="font-medium capitalize">{message.role}</span>
+          </div>
           <span>{formatTimestamp(message.timestamp)}</span>
         </div>
         
         {/* Message Content */}
         <div className="space-y-3">
           {/* Always show text content if available */}
-          {message.content && message.content.trim() && (
+          {/* {message.content && message.content.trim() && (
             <div className="prose prose-sm max-w-none">
               <p className={`leading-relaxed whitespace-pre-wrap ${
-                isAssistant ? 'text-gray-800' : 'text-white'
+                isAssistant ? 'text-white' : 'text-white/90'
               }`}>
                 {message.content}
               </p>
             </div>
-          )}
+          )} */}
           
           {/* Show rich events if available */}
           {parsedEvents.length > 0 && (
@@ -58,20 +66,24 @@ export const MessageBubble: React.FC<{ message: ChatMessage }> = ({ message }) =
 
         {/* Error Display */}
         {message.error && (
-          <div className="mt-2 p-2 bg-red-50 border border-red-200 rounded text-sm text-red-700">
-            <strong>Error:</strong> {message.error}
+          <div className="mt-3 p-3 glass-card rounded-lg border border-red-400/20">
+            <div className="flex items-center gap-2 text-red-300">
+              <div className="w-2 h-2 bg-red-400 rounded-full"></div>
+              <span className="text-sm font-medium">Error:</span>
+              <span className="text-sm">{message.error}</span>
+            </div>
           </div>
         )}
 
         {/* Loading State */}
         {message.isLoading && (
-          <div className="mt-2 flex items-center gap-2 text-sm text-gray-500">
+          <div className="mt-3 flex items-center gap-3 text-sm text-white/60">
             <div className="flex space-x-1">
-              <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce"></div>
-              <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style={{ animationDelay: '0.1s' }}></div>
-              <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style={{ animationDelay: '0.2s' }}></div>
+              <div className="w-2 h-2 bg-blue-400 rounded-full animate-bounce"></div>
+              <div className="w-2 h-2 bg-blue-400 rounded-full animate-bounce" style={{ animationDelay: '0.1s' }}></div>
+              <div className="w-2 h-2 bg-blue-400 rounded-full animate-bounce" style={{ animationDelay: '0.2s' }}></div>
             </div>
-            <span>Thinking...</span>
+            <span>AI is thinking...</span>
           </div>
         )}
       </div>

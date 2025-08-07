@@ -13,19 +13,19 @@ const ExpandableSection: React.FC<{
   const [isExpanded, setIsExpanded] = useState(defaultExpanded);
   
   return (
-    <div className="border border-gray-200 rounded-lg overflow-hidden">
+    <div className="glass-event rounded-xl overflow-hidden border border-white/8">
       <button
         onClick={() => setIsExpanded(!isExpanded)}
-        className="w-full px-4 py-3 bg-gray-50 hover:bg-gray-100 flex items-center justify-between text-left"
+        className="w-full px-4 py-3 glass-event bg-white/3 hover:bg-white/5 flex items-center justify-between text-left transition-all duration-300"
       >
         <div className="flex items-center gap-2">
           {icon}
-          <span className="font-semibold text-gray-900">{title}</span>
+          <span className="font-semibold text-white/90">{title}</span>
         </div>
-        {isExpanded ? <ChevronUp className="h-5 w-5" /> : <ChevronDown className="h-5 w-5" />}
+        {isExpanded ? <ChevronUp className="h-5 w-5 text-white/50" /> : <ChevronDown className="h-5 w-5 text-white/50" />}
       </button>
       {isExpanded && (
-        <div className="p-4 bg-white">
+        <div className="p-4 bg-white/3">
           {children}
         </div>
       )}
@@ -35,18 +35,18 @@ const ExpandableSection: React.FC<{
 
 // Project Card Component
 const ProjectCard: React.FC<{ project: ProjectData }> = ({ project }) => (
-  <div className="bg-white border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow">
+  <div className="glass-event p-4 rounded-xl border border-white/8 hover:border-white/15 transition-all duration-300 glass-hover">
     <div className="flex items-start justify-between mb-3">
       <div className="flex-1">
-        <h3 className="text-lg font-semibold text-gray-900 mb-1">{project.name}</h3>
-        <p className="text-sm text-gray-600 mb-2">{project.description}</p>
+        <h3 className="text-lg font-semibold text-white/90 mb-1">{project.name}</h3>
+        <p className="text-sm text-white/60 mb-2">{project.description}</p>
       </div>
       {project.url && (
         <a 
           href={project.url} 
           target="_blank" 
           rel="noopener noreferrer"
-          className="text-blue-600 hover:text-blue-800 ml-2"
+          className="text-blue-400 hover:text-blue-300 ml-2 transition-colors duration-200"
         >
           <ExternalLink className="h-4 w-4" />
         </a>
@@ -59,7 +59,7 @@ const ProjectCard: React.FC<{ project: ProjectData }> = ({ project }) => (
           {project.tech_stack.map((tech, index) => (
             <span 
               key={index}
-              className="px-2 py-1 bg-blue-100 text-blue-800 text-xs rounded-full"
+              className="px-2 py-1 bg-blue-400/15 text-blue-300 text-xs rounded-full border border-blue-400/25"
             >
               {tech}
             </span>
@@ -69,7 +69,7 @@ const ProjectCard: React.FC<{ project: ProjectData }> = ({ project }) => (
     )}
     
     {project.start_date && project.end_date && (
-      <div className="text-xs text-gray-500">
+      <div className="text-xs text-white/40">
         {project.start_date} - {project.end_date}
       </div>
     )}
@@ -79,20 +79,20 @@ const ProjectCard: React.FC<{ project: ProjectData }> = ({ project }) => (
 // Experience Timeline Component
 const ExperienceCard: React.FC<{ experience: ExperienceData }> = ({ experience }) => (
   <div className="relative pl-8 pb-6">
-    <div className="absolute left-0 top-0 w-3 h-3 bg-blue-500 rounded-full border-2 border-white shadow-sm"></div>
-    <div className="bg-white border border-gray-200 rounded-lg p-4">
+    <div className="absolute left-0 top-0 w-3 h-3 bg-blue-400 rounded-full border-2 border-white shadow-sm"></div>
+    <div className="glass-event p-4 rounded-xl border border-white/8">
       <div className="flex items-start justify-between mb-2">
         <div>
-          <h3 className="font-semibold text-gray-900">{experience.role}</h3>
-          <p className="text-blue-600 font-medium">{experience.company}</p>
+          <h3 className="font-semibold text-white/90">{experience.role}</h3>
+          <p className="text-blue-400 font-medium">{experience.company}</p>
         </div>
-        <div className="text-right text-sm text-gray-500">
+        <div className="text-right text-sm text-white/50">
           {experience.start_date} - {experience.end_date || 'Present'}
         </div>
       </div>
-      <p className="text-gray-600 text-sm mb-2">{experience.description}</p>
+      <p className="text-white/60 text-sm mb-2">{experience.description}</p>
       {experience.location && (
-        <div className="flex items-center text-xs text-gray-500">
+        <div className="flex items-center text-xs text-white/40">
           <MapPin className="h-3 w-3 mr-1" />
           {experience.location}
         </div>
@@ -103,25 +103,25 @@ const ExperienceCard: React.FC<{ experience: ExperienceData }> = ({ experience }
 
 // Skills Group Component
 const SkillsGroup: React.FC<{ category: string; skills: SkillData[] }> = ({ category, skills }) => (
-  <div className="mb-6">
-    <h3 className="text-lg font-semibold text-gray-900 mb-3 capitalize">{category}</h3>
-    <div className="space-y-3">
-      {skills.map((skill, index) => (
-        <div key={index} className="bg-white border border-gray-200 rounded-lg p-3">
-          <div className="flex justify-between items-center mb-2">
-            <span className="font-medium text-gray-900">{skill.name}</span>
-            <span className="text-sm text-gray-500">{skill.level}%</span>
+      <div className="mb-6">
+      <h3 className="text-lg font-semibold text-white/90 mb-3 capitalize">{category}</h3>
+      <div className="space-y-3">
+        {skills.map((skill, index) => (
+          <div key={index} className="glass-event p-3 rounded-xl border border-white/8">
+            <div className="flex justify-between items-center mb-2">
+              <span className="font-medium text-white/90">{skill.name}</span>
+              <span className="text-sm text-white/50">{skill.level}%</span>
+            </div>
+            <div className="w-full bg-white/8 rounded-full h-2">
+              <div 
+                className="bg-gradient-to-r from-blue-400 to-purple-400 h-2 rounded-full transition-all duration-300"
+                style={{ width: `${skill.level}%` }}
+              ></div>
+            </div>
           </div>
-          <div className="w-full bg-gray-200 rounded-full h-2">
-            <div 
-              className="bg-blue-600 h-2 rounded-full transition-all duration-300"
-              style={{ width: `${skill.level}%` }}
-            ></div>
-          </div>
-        </div>
-      ))}
+        ))}
+      </div>
     </div>
-  </div>
 );
 
 // Personal Info Profile Card

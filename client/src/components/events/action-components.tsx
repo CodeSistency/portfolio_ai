@@ -13,19 +13,19 @@ const ExpandableSection: React.FC<{
   const [isExpanded, setIsExpanded] = useState(defaultExpanded);
   
   return (
-    <div className="border border-gray-200 rounded-lg overflow-hidden">
+    <div className="glass-event border border-white/8 rounded-xl overflow-hidden">
       <button
         onClick={() => setIsExpanded(!isExpanded)}
-        className="w-full px-4 py-3 bg-gray-50 hover:bg-gray-100 flex items-center justify-between text-left"
+        className="w-full px-4 py-3 glass-event bg-white/3 hover:bg-white/5 flex items-center justify-between text-left transition-all duration-300"
       >
         <div className="flex items-center gap-2">
           {icon}
-          <span className="font-semibold text-gray-900">{title}</span>
+          <span className="font-semibold text-white/90">{title}</span>
         </div>
-        {isExpanded ? <ChevronUp className="h-5 w-5" /> : <ChevronDown className="h-5 w-5" />}
+        {isExpanded ? <ChevronUp className="h-5 w-5 text-white/50" /> : <ChevronDown className="h-5 w-5 text-white/50" />}
       </button>
       {isExpanded && (
-        <div className="p-4 bg-white">
+        <div className="p-4 bg-white/3">
           {children}
         </div>
       )}
@@ -42,22 +42,22 @@ export const CVDownloadComponent: React.FC<{ event: ParsedEvent }> = ({ event })
   
   return (
     <div className="space-y-4">
-      <div className="bg-green-50 border border-green-200 rounded-lg p-4">
+      <div className="glass-event border border-green-400/20 rounded-xl p-4">
         <div className="flex items-center gap-2 mb-3">
-          <Download className="h-5 w-5 text-green-600" />
-          <h3 className="font-semibold text-green-900">CV Download Ready</h3>
+          <Download className="h-5 w-5 text-green-400" />
+          <h3 className="font-semibold text-green-300">CV Download Ready</h3>
         </div>
         
         <div className="space-y-3">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <File className="h-4 w-4 text-gray-500" />
-              <span className="font-medium text-gray-900">{cvDownload.filename}</span>
+              <File className="h-4 w-4 text-white/50" />
+              <span className="font-medium text-white/90">{cvDownload.filename}</span>
             </div>
-            <span className="text-sm text-gray-500">{cvDownload.file_size}</span>
+            <span className="text-sm text-white/50">{cvDownload.file_size}</span>
           </div>
           
-          <div className="flex items-center gap-2 text-sm text-gray-600">
+          <div className="flex items-center gap-2 text-sm text-white/60">
             <Calendar className="h-4 w-4" />
             <span>Generated: {cvDownload.generated_at}</span>
           </div>
@@ -66,12 +66,12 @@ export const CVDownloadComponent: React.FC<{ event: ParsedEvent }> = ({ event })
             <a
               href={cvDownload.download_url}
               download={cvDownload.filename}
-              className="inline-flex items-center gap-2 px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2 glass-button text-white hover:glow-blue"
             >
               <Download className="h-4 w-4" />
               Download CV
             </a>
-            <button className="inline-flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors">
+            <button className="inline-flex items-center gap-2 px-4 py-2 glass-button text-white hover:glow-blue">
               <Eye className="h-4 w-4" />
               Preview
             </button>
@@ -93,15 +93,15 @@ export const CVPreviewComponent: React.FC<{ event: ParsedEvent }> = ({ event }) 
     <div className="space-y-4">
       <ExpandableSection 
         title="CV Preview" 
-        icon={<FileText className="h-5 w-5 text-blue-600" />}
+        icon={<FileText className="h-5 w-5 text-blue-400" />}
         defaultExpanded={true}
       >
-        <div className="bg-white border border-gray-200 rounded-lg p-6">
+        <div className="glass-event border border-white/8 rounded-xl p-6">
           {/* Header */}
           <div className="text-center mb-6">
-            <h1 className="text-2xl font-bold text-gray-900 mb-2">{cvPreview.name}</h1>
-            <p className="text-lg text-gray-600 mb-4">{cvPreview.title}</p>
-            <div className="flex justify-center gap-4 text-sm text-gray-500">
+            <h1 className="text-2xl font-bold text-white mb-2">{cvPreview.name}</h1>
+            <p className="text-lg text-white/70 mb-4">{cvPreview.title}</p>
+            <div className="flex justify-center gap-4 text-sm text-white/60">
               {cvPreview.email && (
                 <div className="flex items-center gap-1">
                   <Mail className="h-4 w-4" />
@@ -117,7 +117,7 @@ export const CVPreviewComponent: React.FC<{ event: ParsedEvent }> = ({ event }) 
               {cvPreview.website && (
                 <div className="flex items-center gap-1">
                   <Globe className="h-4 w-4" />
-                  <a href={cvPreview.website} target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:text-blue-800">
+                  <a href={cvPreview.website} target="_blank" rel="noopener noreferrer" className="text-blue-400 hover:text-blue-300">
                     {cvPreview.website}
                   </a>
                 </div>
@@ -128,24 +128,24 @@ export const CVPreviewComponent: React.FC<{ event: ParsedEvent }> = ({ event }) 
           {/* Bio */}
           {cvPreview.bio && (
             <div className="mb-6">
-              <h2 className="text-lg font-semibold text-gray-900 mb-2">About</h2>
-              <p className="text-gray-700 leading-relaxed">{cvPreview.bio}</p>
+              <h2 className="text-lg font-semibold text-white mb-2">About</h2>
+              <p className="text-white/80 leading-relaxed">{cvPreview.bio}</p>
             </div>
           )}
           
           {/* Experience */}
           {cvPreview.experience && cvPreview.experience.length > 0 && (
             <div className="mb-6">
-              <h2 className="text-lg font-semibold text-gray-900 mb-3">Experience</h2>
+              <h2 className="text-lg font-semibold text-white mb-3">Experience</h2>
               <div className="space-y-4">
                 {cvPreview.experience.map((exp, index) => (
-                  <div key={index} className="border-l-4 border-blue-500 pl-4">
+                  <div key={index} className="border-l-4 border-blue-400 pl-4">
                     <div className="flex justify-between items-start mb-1">
-                      <h3 className="font-semibold text-gray-900">{exp.role}</h3>
-                      <span className="text-sm text-gray-500">{exp.start_date} - {exp.end_date || 'Present'}</span>
+                      <h3 className="font-semibold text-white/90">{exp.role}</h3>
+                      <span className="text-sm text-white/50">{exp.start_date} - {exp.end_date || 'Present'}</span>
                     </div>
-                    <p className="text-blue-600 font-medium mb-1">{exp.company}</p>
-                    <p className="text-gray-700 text-sm">{exp.description}</p>
+                    <p className="text-blue-400 font-medium mb-1">{exp.company}</p>
+                    <p className="text-white/70 text-sm">{exp.description}</p>
                   </div>
                 ))}
               </div>
@@ -155,10 +155,10 @@ export const CVPreviewComponent: React.FC<{ event: ParsedEvent }> = ({ event }) 
           {/* Skills */}
           {cvPreview.skills && cvPreview.skills.length > 0 && (
             <div className="mb-6">
-              <h2 className="text-lg font-semibold text-gray-900 mb-3">Skills</h2>
+              <h2 className="text-lg font-semibold text-white mb-3">Skills</h2>
               <div className="flex flex-wrap gap-2">
                 {cvPreview.skills.map((skill, index) => (
-                  <span key={index} className="px-3 py-1 bg-gray-100 text-gray-800 rounded-full text-sm">
+                  <span key={index} className="px-3 py-1 bg-blue-400/15 text-blue-300 rounded-full text-sm border border-blue-400/25">
                     {skill.name} ({skill.level}%)
                   </span>
                 ))}
@@ -169,14 +169,14 @@ export const CVPreviewComponent: React.FC<{ event: ParsedEvent }> = ({ event }) 
           {/* Projects */}
           {cvPreview.projects && cvPreview.projects.length > 0 && (
             <div className="mb-6">
-              <h2 className="text-lg font-semibold text-gray-900 mb-3">Projects</h2>
+              <h2 className="text-lg font-semibold text-white mb-3">Projects</h2>
               <div className="space-y-3">
                 {cvPreview.projects.map((project, index) => (
-                  <div key={index} className="border border-gray-200 rounded-lg p-3">
+                  <div key={index} className="glass-event border border-white/8 rounded-xl p-3">
                     <div className="flex justify-between items-start mb-2">
-                      <h3 className="font-semibold text-gray-900">{project.name}</h3>
+                      <h3 className="font-semibold text-white/90">{project.name}</h3>
                       {project.url && (
-                        <a href={project.url} target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:text-blue-800">
+                        <a href={project.url} target="_blank" rel="noopener noreferrer" className="text-blue-400 hover:text-blue-300">
                           <ExternalLink className="h-4 w-4" />
                         </a>
                       )}

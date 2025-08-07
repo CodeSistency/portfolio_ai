@@ -21,24 +21,24 @@ export const ErrorResponseComponent: React.FC<{ event: ParsedEvent }> = ({ event
   
   return (
     <div className="space-y-4">
-      <div className="bg-red-50 border border-red-200 rounded-lg p-4">
+      <div className="glass-event border border-red-400/20 rounded-xl p-4">
         <div className="flex items-center gap-2 mb-3">
-          <XCircle className="h-5 w-5 text-red-600" />
-          <h3 className="font-semibold text-red-900">Error Occurred</h3>
+          <XCircle className="h-5 w-5 text-red-400" />
+          <h3 className="font-semibold text-red-300">Error Occurred</h3>
         </div>
         
         <div className="space-y-3">
-          <div className="bg-white border border-red-200 rounded-lg p-3">
-            <p className="text-red-800 font-medium">{errorMessage}</p>
+          <div className="glass-event border border-red-400/15 rounded-xl p-3">
+            <p className="text-red-200 font-medium">{errorMessage}</p>
             
             {errorCode && (
-              <div className="mt-2 text-sm text-red-600">
+              <div className="mt-2 text-sm text-red-300">
                 <span className="font-medium">Error Code:</span> {errorCode}
               </div>
             )}
             
             {errorDetails && (
-              <div className="mt-2 text-sm text-red-600">
+              <div className="mt-2 text-sm text-red-300">
                 <span className="font-medium">Details:</span> {errorDetails}
               </div>
             )}
@@ -48,21 +48,21 @@ export const ErrorResponseComponent: React.FC<{ event: ParsedEvent }> = ({ event
             <button
               onClick={handleRetry}
               disabled={isRetrying}
-              className="inline-flex items-center gap-2 px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+              className="inline-flex items-center gap-2 px-4 py-2 glass-button text-white hover:glow-blue disabled:opacity-50 disabled:cursor-not-allowed"
             >
               <RefreshCw className={`h-4 w-4 ${isRetrying ? 'animate-spin' : ''}`} />
               {isRetrying ? 'Retrying...' : 'Retry'}
             </button>
             
-            <button className="inline-flex items-center gap-2 px-4 py-2 bg-gray-600 text-white rounded-lg hover:bg-gray-700 transition-colors">
+            <button className="inline-flex items-center gap-2 px-4 py-2 glass-button text-white/70 hover:text-white">
               <Info className="h-4 w-4" />
               Get Help
             </button>
           </div>
           
-          <div className="text-xs text-red-600 bg-red-100 rounded p-2">
+          <div className="text-xs text-red-300 glass-event rounded-xl p-3 border border-red-400/10">
             <p className="font-medium mb-1">Troubleshooting Tips:</p>
-            <ul className="space-y-1">
+            <ul className="space-y-1 text-white/70">
               <li>• Check your internet connection</li>
               <li>• Try refreshing the page</li>
               <li>• Contact support if the problem persists</li>

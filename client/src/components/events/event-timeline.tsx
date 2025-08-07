@@ -3,13 +3,18 @@
 import React from 'react';
 import { ParsedEvent } from '@/types/events';
 import { EventComponentFactory } from './component-factory';
+import { useDetailedView } from '@/lib/context';
 
 // Main Event Timeline Component
 export const EventTimeline: React.FC<{ events: ParsedEvent[]; className?: string }> = ({ events, className = '' }) => {
+  const { isDetailedView } = useDetailedView();
+  
   if (!events || events.length === 0) {
     return (
-      <div className={`text-center text-gray-500 py-4 ${className}`}>
-        No events to display
+      <div className={`text-center text-white/50 py-4 ${className}`}>
+        <div className="glass-event p-6 rounded-xl">
+          <p>No events to display</p>
+        </div>
       </div>
     );
   }
@@ -17,8 +22,8 @@ export const EventTimeline: React.FC<{ events: ParsedEvent[]; className?: string
   return (
     <div className={`space-y-4 ${className}`}>
       {events.map((event, index) => (
-        <div key={`${event.id}-${index}`} className="relative">
-          {EventComponentFactory.createComponent(event)}
+        <div key={`${event.id}-${index}`} className="relative fade-in">
+          {EventComponentFactory.createComponent(event, isDetailedView)}
         </div>
       ))}
     </div>
@@ -29,8 +34,10 @@ export const EventTimeline: React.FC<{ events: ParsedEvent[]; className?: string
 export const GroupedEventTimeline: React.FC<{ events: ParsedEvent[]; className?: string }> = ({ events, className = '' }) => {
   if (!events || events.length === 0) {
     return (
-      <div className={`text-center text-gray-500 py-4 ${className}`}>
-        No events to display
+      <div className={`text-center text-white/50 py-4 ${className}`}>
+        <div className="glass-event p-6 rounded-xl">
+          <p>No events to display</p>
+        </div>
       </div>
     );
   }
@@ -48,20 +55,20 @@ export const GroupedEventTimeline: React.FC<{ events: ParsedEvent[]; className?:
   return (
     <div className={`space-y-6 ${className}`}>
       {Object.entries(groupedEvents).map(([invocationId, groupEvents]) => (
-        <div key={invocationId} className="border border-gray-200 rounded-lg overflow-hidden">
-          <div className="bg-gray-50 px-4 py-2 border-b border-gray-200">
+        <div key={invocationId} className="glass-event rounded-xl overflow-hidden border border-white/8">
+          <div className="glass-event bg-white/3 px-4 py-3 border-b border-white/8">
             <div className="flex items-center justify-between">
-              <span className="text-sm font-medium text-gray-700">
+              <span className="text-sm font-medium text-white/90">
                 Conversation Turn {invocationId && invocationId.length > 0 ? invocationId.slice(-8) : 'Unknown'}
               </span>
-              <span className="text-xs text-gray-500">
+              <span className="text-xs text-white/50">
                 {groupEvents.length} event{groupEvents.length !== 1 ? 's' : ''}
               </span>
             </div>
           </div>
           <div className="p-4 space-y-3">
             {groupEvents.map((event, index) => (
-              <div key={`${event.id}-${index}`} className="relative">
+              <div key={`${event.id}-${index}`} className="relative fade-in">
                 {EventComponentFactory.createComponent(event)}
               </div>
             ))}
@@ -76,8 +83,10 @@ export const GroupedEventTimeline: React.FC<{ events: ParsedEvent[]; className?:
 export const CompactEventTimeline: React.FC<{ events: ParsedEvent[]; className?: string }> = ({ events, className = '' }) => {
   if (!events || events.length === 0) {
     return (
-      <div className={`text-center text-gray-500 py-4 ${className}`}>
-        No events to display
+      <div className={`text-center text-white/50 py-4 ${className}`}>
+        <div className="glass-event p-6 rounded-xl">
+          <p>No events to display</p>
+        </div>
       </div>
     );
   }
@@ -94,8 +103,10 @@ export const CompactEventTimeline: React.FC<{ events: ParsedEvent[]; className?:
 
   if (relevantEvents.length === 0) {
     return (
-      <div className={`text-center text-gray-500 py-4 ${className}`}>
-        No relevant events to display
+      <div className={`text-center text-white/50 py-4 ${className}`}>
+        <div className="glass-event p-6 rounded-xl">
+          <p>No relevant events to display</p>
+        </div>
       </div>
     );
   }
@@ -103,7 +114,7 @@ export const CompactEventTimeline: React.FC<{ events: ParsedEvent[]; className?:
   return (
     <div className={`space-y-4 ${className}`}>
       {relevantEvents.map((event, index) => (
-        <div key={`${event.id}-${index}`} className="relative">
+        <div key={`${event.id}-${index}`} className="relative fade-in">
           {EventComponentFactory.createComponent(event)}
         </div>
       ))}
@@ -114,13 +125,16 @@ export const CompactEventTimeline: React.FC<{ events: ParsedEvent[]; className?:
 // Interactive Event Timeline - Allows collapsing/expanding groups
 export const InteractiveEventTimeline: React.FC<{ events: ParsedEvent[]; className?: string }> = ({ events, className = '' }) => {
   const [collapsedGroups, setCollapsedGroups] = React.useState<Set<string>>(new Set());
+  const { isDetailedView } = useDetailedView();
 
   console.log('InteractiveEventTimeline - received events:', events);
 
   if (!events || events.length === 0) {
     return (
-      <div className={`text-center text-gray-500 py-4 ${className}`}>
-        No events to display
+      <div className={`text-center text-white/50 py-4 ${className}`}>
+        <div className="glass-event p-6 rounded-xl">
+          <p>No events to display</p>
+        </div>
       </div>
     );
   }
@@ -154,33 +168,33 @@ export const InteractiveEventTimeline: React.FC<{ events: ParsedEvent[]; classNa
         const hasTextResponse = groupEvents.some(event => event.type === 'text_response');
 
         return (
-          <div key={invocationId} className="border border-gray-200 rounded-lg overflow-hidden">
+          <div key={invocationId} className="glass-event rounded-xl overflow-hidden border border-white/8">
             <button
               onClick={() => toggleGroup(invocationId)}
-              className="w-full bg-gray-50 hover:bg-gray-100 px-4 py-3 flex items-center justify-between text-left transition-colors"
+              className="w-full glass-event bg-white/3 hover:bg-white/5 px-4 py-3 flex items-center justify-between text-left transition-all duration-300"
             >
               <div className="flex items-center gap-3">
                 <div className="flex items-center gap-2">
                   {hasToolCalls && (
-                    <div className="w-2 h-2 bg-blue-500 rounded-full"></div>
+                    <div className="w-2 h-2 bg-blue-400 rounded-full"></div>
                   )}
                   {hasToolResponses && (
-                    <div className="w-2 h-2 bg-green-500 rounded-full"></div>
+                    <div className="w-2 h-2 bg-green-400 rounded-full"></div>
                   )}
                   {hasTextResponse && (
-                    <div className="w-2 h-2 bg-purple-500 rounded-full"></div>
+                    <div className="w-2 h-2 bg-purple-400 rounded-full"></div>
                   )}
                 </div>
-                <span className="text-sm font-medium text-gray-700">
+                {/* <span className="text-sm font-medium text-white/90">
                   Turn {invocationId && invocationId.length > 0 ? invocationId.slice(-8) : 'Unknown'}
-                </span>
+                </span> */}
               </div>
               <div className="flex items-center gap-2">
-                <span className="text-xs text-gray-500">
+                <span className="text-xs text-white/50">
                   {groupEvents.length} event{groupEvents.length !== 1 ? 's' : ''}
                 </span>
                 <svg
-                  className={`w-4 h-4 text-gray-500 transition-transform ${isCollapsed ? '' : 'rotate-180'}`}
+                  className={`w-4 h-4 text-white/50 transition-transform ${isCollapsed ? '' : 'rotate-180'}`}
                   fill="none"
                   stroke="currentColor"
                   viewBox="0 0 24 24"
@@ -193,8 +207,8 @@ export const InteractiveEventTimeline: React.FC<{ events: ParsedEvent[]; classNa
             {!isCollapsed && (
               <div className="p-4 space-y-3">
                 {groupEvents.map((event, index) => (
-                  <div key={`${event.id}-${index}`} className="relative">
-                    {EventComponentFactory.createComponent(event)}
+                  <div key={`${event.id}-${index}`} className="relative fade-in">
+                    {EventComponentFactory.createComponent(event, isDetailedView)}
                   </div>
                 ))}
               </div>

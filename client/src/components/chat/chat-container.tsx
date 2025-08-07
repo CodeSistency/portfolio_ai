@@ -8,7 +8,8 @@ import { ChatSidebar } from './chat-sidebar';
 import { chatbotAPI, convertResponseToChatMessage } from '@/lib/api';
 import { ChatStorage } from '@/lib/storage';
 import { Button } from '@/components/ui/button';
-import { RefreshCw, AlertCircle, Menu } from 'lucide-react';
+import { RefreshCw, AlertCircle, Menu, Sparkles } from 'lucide-react';
+import { DetailedViewSwitch } from '@/components/ui/detailed-view-switch';
 
 interface ChatContainerProps {
   className?: string;
@@ -81,22 +82,12 @@ export function ChatContainer({ className }: ChatContainerProps) {
       
       setIsInitialized(true);
       
-      // Add welcome message
-      const welcomeMessage: ChatMessage = {
-        id: 'welcome',
-        content: 'Hello! I\'m your AI assistant. How can I help you today?',
-        role: 'assistant',
-        timestamp: new Date(),
-      };
-      
-      setMessages([welcomeMessage]);
-      
       // Create and save new session
       const newSession: ChatSession = {
         id: sessionId, // Use the actual session ID from the backend
         appName: chatbotAPI.getSessionInfo().appName || 'unknown',
         userId: chatbotAPI.getSessionInfo().userId || 'unknown',
-        messages: [welcomeMessage],
+        messages: [],
         createdAt: new Date(),
       };
       
@@ -214,22 +205,12 @@ export function ChatContainer({ className }: ChatContainerProps) {
       await chatbotAPI.initialize();
       const sessionId = await chatbotAPI.createSession();
       
-      // Add welcome message
-      const welcomeMessage: ChatMessage = {
-        id: 'welcome',
-        content: 'Hello! I\'m your AI assistant. How can I help you today?',
-        role: 'assistant',
-        timestamp: new Date(),
-      };
-      
-      setMessages([welcomeMessage]);
-      
       // Create and save new session
       const newSession: ChatSession = {
         id: sessionId, // Use the actual session ID from the backend
         appName: chatbotAPI.getSessionInfo().appName || 'unknown',
         userId: chatbotAPI.getSessionInfo().userId || 'unknown',
-        messages: [welcomeMessage],
+        messages: [],
         createdAt: new Date(),
       };
       
@@ -286,8 +267,10 @@ export function ChatContainer({ className }: ChatContainerProps) {
       <div className={cn("flex flex-col h-full", className)}>
         <div className="flex-1 flex items-center justify-center">
           <div className="text-center">
-            <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-500 mx-auto mb-4"></div>
-            <p className="text-gray-600">Loading...</p>
+            <div className="glass-card p-8 rounded-2xl">
+              <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-400 mx-auto mb-4"></div>
+              <p className="text-white/80">Loading...</p>
+            </div>
           </div>
         </div>
       </div>
@@ -299,8 +282,10 @@ export function ChatContainer({ className }: ChatContainerProps) {
       <div className={cn("flex flex-col h-full", className)}>
         <div className="flex-1 flex items-center justify-center">
           <div className="text-center">
-            <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-500 mx-auto mb-4"></div>
-            <p className="text-gray-600">Initializing chatbot...</p>
+            <div className="glass-card p-8 rounded-2xl">
+              <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-400 mx-auto mb-4"></div>
+              <p className="text-white/80">Initializing AI Assistant...</p>
+            </div>
           </div>
         </div>
       </div>
@@ -312,12 +297,14 @@ export function ChatContainer({ className }: ChatContainerProps) {
       <div className={cn("flex flex-col h-full", className)}>
         <div className="flex-1 flex items-center justify-center">
           <div className="text-center">
-            <AlertCircle className="h-8 w-8 text-red-500 mx-auto mb-4" />
-            <p className="text-red-600 mb-4">{error}</p>
-            <Button onClick={handleRetry} variant="outline">
-              <RefreshCw className="h-4 w-4 mr-2" />
-              Retry
-            </Button>
+            <div className="glass-card p-8 rounded-2xl">
+              <AlertCircle className="h-8 w-8 text-red-400 mx-auto mb-4" />
+              <p className="text-red-300 mb-4">{error}</p>
+              <Button onClick={handleRetry} className="glass-button text-white hover:glow-blue">
+                <RefreshCw className="h-4 w-4 mr-2" />
+                Retry
+              </Button>
+            </div>
           </div>
         </div>
       </div>
@@ -342,30 +329,50 @@ export function ChatContainer({ className }: ChatContainerProps) {
         className
       )}>
         {/* Header */}
-        <div className="flex items-center justify-between p-4 border-b border-gray-200 bg-white">
-          <div className="flex items-center gap-3">
-            <Button
-              onClick={() => setIsSidebarOpen(!isSidebarOpen)}
-              variant="ghost"
-              size="icon"
-              className="lg:hidden"
-            >
-              <Menu size={20} />
-            </Button>
-            <div>
-              <h1 className="text-lg font-semibold text-gray-900">AI Assistant</h1>
-              <p className="text-sm text-gray-500">
-                {currentSession?.id && currentSession.id.length > 0 ? `Session: ${currentSession.id.slice(-8)}` : 'New chat'}
-              </p>
+        <div className="glass-card m-4 rounded-2xl border border-white/10">
+          <div className="flex items-center justify-between p-4">
+            <div className="flex items-center gap-3">
+              <Button
+                onClick={() => setIsSidebarOpen(!isSidebarOpen)}
+                variant="ghost"
+                size="icon"
+                className="lg:hidden glass-button text-white hover:glow-blue"
+              >
+                <Menu size={20} />
+              </Button>
+              <div className='ml-18'>
+                <div className="flex items-center gap-2">
+                  <Sparkles className="h-5 w-5 text-blue-400" />
+                  <h1 className="text-lg font-semibold text-white">AI Assistant</h1>
+                </div>
+                <p className="text-sm text-white/60">
+                  {currentSession?.id && currentSession.id.length > 0 ? `Session: ${currentSession.id.slice(-8)}` : 'New chat'}
+                </p>
+              </div>
+            </div>
+            <div className="flex items-center gap-2">
+              <DetailedViewSwitch />
+              <Button 
+                onClick={handleNewSession} 
+                className="glass-button text-white hover:glow-blue"
+              >
+                New Chat
+              </Button>
             </div>
           </div>
-          <Button onClick={handleNewSession} variant="outline" size="sm">
-            New Chat
-          </Button>
         </div>
 
         {/* Messages Container */}
-        <div className="flex-1 overflow-y-auto chat-scrollbar">
+        <div className="flex-1 overflow-y-auto chat-scrollbar p-4 space-y-4">
+          {messages.length === 0 && (
+            <div className="flex items-center justify-center h-full">
+              <div className="text-center glass-card p-8 rounded-2xl max-w-md">
+                <Sparkles className="h-12 w-12 text-blue-400 mx-auto mb-4" />
+                <h3 className="text-xl font-semibold text-white mb-2">Welcome to AI Assistant</h3>
+                <p className="text-white/70">Start a conversation to see your messages here</p>
+              </div>
+            </div>
+          )}
           {messages.map((message) => (
             <MessageBubble key={message.id} message={message} />
           ))}

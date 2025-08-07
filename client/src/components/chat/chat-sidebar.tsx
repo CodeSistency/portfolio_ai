@@ -11,7 +11,8 @@ import {
   Settings, 
   ChevronLeft,
   ChevronRight,
-  History
+  History,
+  Sparkles
 } from 'lucide-react';
 
 interface ChatSidebarProps {
@@ -115,7 +116,7 @@ export function ChatSidebar({
         variant="ghost"
         size="icon"
         className={cn(
-          "fixed top-4 left-4 z-50 bg-white shadow-lg border",
+          "fixed top-4 left-4 z-50 glass-button text-white hover:glow-blue",
           isOpen && "left-64"
         )}
       >
@@ -124,29 +125,31 @@ export function ChatSidebar({
 
       {/* Sidebar */}
       <div className={cn(
-        "fixed top-0 left-0 h-full bg-white border-r border-gray-200 shadow-lg transition-transform duration-300 z-40",
+        "fixed top-0 left-0 h-full glass-sidebar transition-transform duration-300 z-40",
         isOpen ? "translate-x-0" : "-translate-x-full",
         "w-64",
         className
       )}>
         <div className="flex flex-col h-full">
           {/* Header */}
-          <div className="p-4 border-b border-gray-200">
+          <div className="p-4 border-b border-white/10">
             <div className="flex items-center justify-between mb-4">
-              <h2 className="text-lg font-semibold text-gray-900">Chat History</h2>
+              <div className="flex items-center gap-2">
+                <Sparkles className="h-6 w-6 text-blue-400" />
+                <h2 className="text-lg font-semibold text-white">Chat History</h2>
+              </div>
               <Button
                 onClick={handleNewSession}
                 variant="ghost"
                 size="icon"
-                className="h-8 w-8"
+                className="h-8 w-8 glass-button text-white hover:glow-blue"
               >
                 <Plus size={16} />
               </Button>
             </div>
             <Button
               onClick={handleNewSession}
-              className="w-full justify-start"
-              variant="outline"
+              className="w-full justify-start glass-button text-white hover:glow-blue"
             >
               <Plus size={16} className="mr-2" />
               New Chat
@@ -156,8 +159,8 @@ export function ChatSidebar({
           {/* Sessions List */}
           <div className="flex-1 overflow-y-auto p-2">
             {sessions.length === 0 ? (
-              <div className="text-center py-8 text-gray-500">
-                <History size={48} className="mx-auto mb-4 text-gray-300" />
+              <div className="text-center py-8 text-white/60">
+                <History size={48} className="mx-auto mb-4 text-white/30" />
                 <p className="text-sm">No chat history yet</p>
                 <p className="text-xs mt-1">Start a new conversation to see it here</p>
               </div>
@@ -168,20 +171,20 @@ export function ChatSidebar({
                     key={session.id}
                     onClick={() => onSessionSelect(session)}
                     className={cn(
-                      "flex items-center justify-between p-3 rounded-lg cursor-pointer transition-colors group",
+                      "flex items-center justify-between p-3 rounded-xl cursor-pointer transition-all duration-300 glass-hover",
                       currentSessionId === session.id
-                        ? "bg-blue-50 border border-blue-200"
-                        : "hover:bg-gray-50 border border-transparent"
+                        ? "glass-card border border-blue-400/30 glow-blue"
+                        : "glass-card border border-white/10 hover:border-white/20"
                     )}
                   >
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center gap-2">
-                        <MessageSquare size={16} className="text-gray-400 flex-shrink-0" />
-                        <p className="text-sm font-medium text-gray-900 truncate">
+                        <MessageSquare size={16} className="text-white/40 flex-shrink-0" />
+                        <p className="text-sm font-medium text-white truncate">
                           {formatSessionTitle(session)}
                         </p>
                       </div>
-                      <p className="text-xs text-gray-500 mt-1">
+                      <p className="text-xs text-white/50 mt-1">
                         {formatSessionTime(session.createdAt)}
                       </p>
                     </div>
@@ -189,7 +192,7 @@ export function ChatSidebar({
                       onClick={(e) => handleDeleteSession(session.id, e)}
                       variant="ghost"
                       size="icon"
-                      className="h-6 w-6 opacity-0 group-hover:opacity-100 transition-opacity"
+                      className="h-6 w-6 opacity-0 group-hover:opacity-100 transition-opacity glass-button text-white/60 hover:text-red-400 hover:glow-blue"
                     >
                       <Trash2 size={12} />
                     </Button>
@@ -200,11 +203,11 @@ export function ChatSidebar({
           </div>
 
           {/* Footer */}
-          <div className="p-4 border-t border-gray-200">
+          <div className="p-4 border-t border-white/10">
             <Button
               onClick={() => {/* TODO: Open settings */}}
               variant="ghost"
-              className="w-full justify-start text-gray-600"
+              className="w-full justify-start text-white/60 hover:text-white glass-button"
             >
               <Settings size={16} className="mr-2" />
               Settings
@@ -216,7 +219,7 @@ export function ChatSidebar({
       {/* Overlay */}
       {isOpen && (
         <div
-          className="fixed inset-0 bg-black bg-opacity-25 z-30 lg:hidden"
+          className="fixed inset-0 bg-black/20 backdrop-blur-sm z-30 lg:hidden"
           onClick={onToggle}
         />
       )}

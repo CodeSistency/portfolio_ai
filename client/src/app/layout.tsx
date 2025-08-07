@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import { DetailedViewProvider } from '@/lib/context';
 
 export const metadata: Metadata = {
   title: "AI Chatbot",
@@ -14,7 +15,9 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className="antialiased">
-        {children}
+        <DetailedViewProvider>
+          {children}
+        </DetailedViewProvider>
       </body>
     </html>
   );

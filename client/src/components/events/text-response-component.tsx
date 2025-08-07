@@ -14,10 +14,12 @@ export const TextResponseComponent: React.FC<TextResponseComponentProps> = ({ ev
   }
 
   return (
-    <div className="prose prose-sm max-w-none">
-      <p className="text-gray-800 leading-relaxed whitespace-pre-wrap">
-        {text}
-      </p>
+    <div className="glass-event p-4 rounded-xl border border-white/8">
+      <div className="prose prose-sm max-w-none">
+        <p className="text-white/90 leading-relaxed whitespace-pre-wrap">
+          {text}
+        </p>
+      </div>
     </div>
   );
 }; 
