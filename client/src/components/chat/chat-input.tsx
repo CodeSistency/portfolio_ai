@@ -52,16 +52,16 @@ export function ChatInput({
           onKeyPress={handleKeyPress}
           placeholder={placeholder}
           disabled={disabled}
-          className="glass-input text-white placeholder:text-white/50 focus:placeholder:text-white/30 focus:ring-2 focus:ring-blue-400/50 focus:border-blue-400/50 transition-all duration-300"
+          className="glass-input text-white placeholder:text-white/50 focus:placeholder:text-white/30 focus:ring-2 focus:ring-blue-400/50 focus:border-blue-400/50 transition-all duration-300 h-12 text-base px-4"
         />
       </div>
       <Button
         type="submit"
         disabled={!message.trim() || disabled}
         size="icon"
-        className="glass-button text-white hover:glow-blue disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-300"
+        className="glass-button text-white hover:glow-blue disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-300 h-12 w-12"
       >
-        <Send size={16} />
+        <Send size={18} />
       </Button>
     </form>
   );

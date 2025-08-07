@@ -4,9 +4,14 @@ import React from 'react';
 import { ParsedEvent } from '@/types/events';
 import { EventComponentFactory } from './component-factory';
 import { useDetailedView } from '@/lib/context';
+import { StreamingEventTimeline } from './streaming-event-timeline';
 
 // Main Event Timeline Component
-export const EventTimeline: React.FC<{ events: ParsedEvent[]; className?: string }> = ({ events, className = '' }) => {
+export const EventTimeline: React.FC<{ events: ParsedEvent[]; className?: string; isNewQuery?: boolean }> = ({ 
+  events, 
+  className = '',
+  isNewQuery = false
+}) => {
   const { isDetailedView } = useDetailedView();
   
   if (!events || events.length === 0) {
@@ -20,13 +25,7 @@ export const EventTimeline: React.FC<{ events: ParsedEvent[]; className?: string
   }
 
   return (
-    <div className={`space-y-4 ${className}`}>
-      {events.map((event, index) => (
-        <div key={`${event.id}-${index}`} className="relative fade-in">
-          {EventComponentFactory.createComponent(event, isDetailedView)}
-        </div>
-      ))}
-    </div>
+    <StreamingEventTimeline events={events} className={className} isNewQuery={isNewQuery} />
   );
 };
 
@@ -123,7 +122,11 @@ export const CompactEventTimeline: React.FC<{ events: ParsedEvent[]; className?:
 };
 
 // Interactive Event Timeline - Allows collapsing/expanding groups
-export const InteractiveEventTimeline: React.FC<{ events: ParsedEvent[]; className?: string }> = ({ events, className = '' }) => {
+export const InteractiveEventTimeline: React.FC<{ events: ParsedEvent[]; className?: string; isNewQuery?: boolean }> = ({ 
+  events, 
+  className = '',
+  isNewQuery = false
+}) => {
   const [collapsedGroups, setCollapsedGroups] = React.useState<Set<string>>(new Set());
   const { isDetailedView } = useDetailedView();
 
@@ -185,9 +188,6 @@ export const InteractiveEventTimeline: React.FC<{ events: ParsedEvent[]; classNa
                     <div className="w-2 h-2 bg-purple-400 rounded-full"></div>
                   )}
                 </div>
-                {/* <span className="text-sm font-medium text-white/90">
-                  Turn {invocationId && invocationId.length > 0 ? invocationId.slice(-8) : 'Unknown'}
-                </span> */}
               </div>
               <div className="flex items-center gap-2">
                 <span className="text-xs text-white/50">
@@ -205,12 +205,8 @@ export const InteractiveEventTimeline: React.FC<{ events: ParsedEvent[]; classNa
             </button>
             
             {!isCollapsed && (
-              <div className="p-4 space-y-3">
-                {groupEvents.map((event, index) => (
-                  <div key={`${event.id}-${index}`} className="relative fade-in">
-                    {EventComponentFactory.createComponent(event, isDetailedView)}
-                  </div>
-                ))}
+              <div className="p-4">
+                <StreamingEventTimeline events={groupEvents} isNewQuery={isNewQuery} />
               </div>
             )}
           </div>

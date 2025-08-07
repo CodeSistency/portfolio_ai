@@ -1,5 +1,5 @@
 'use client';
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect } from 'react';
 import { cn } from '@/lib/utils';
 import { ChatMessage, ChatSession } from '@/types/api';
 import { MessageBubble } from './message-bubble';
@@ -10,6 +10,8 @@ import { ChatStorage } from '@/lib/storage';
 import { Button } from '@/components/ui/button';
 import { RefreshCw, AlertCircle, Menu, Sparkles } from 'lucide-react';
 import { DetailedViewSwitch } from '@/components/ui/detailed-view-switch';
+import { useDetailedView } from '@/lib/context';
+import { useAutoScroll } from '@/hooks/use-auto-scroll';
 
 interface ChatContainerProps {
   className?: string;
@@ -18,17 +20,34 @@ interface ChatContainerProps {
 export function ChatContainer({ className }: ChatContainerProps) {
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [isLoading, setIsLoading] = useState(false);
-  const [isInitialized, setIsInitialized] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [currentSession, setCurrentSession] = useState<ChatSession | null>(null);
+  const [sessionId, setSessionId] = useState<string | null>(null);
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+  const [isInitialized, setIsInitialized] = useState(false);
+  const [currentSession, setCurrentSession] = useState<ChatSession | null>(null);
   const [isClient, setIsClient] = useState(false);
-  const messagesEndRef = useRef<HTMLDivElement>(null);
+  const { isDetailedView } = useDetailedView();
+  
+  // Use the auto-scroll hook
+  const {
+    containerRef,
+    messagesEndRef,
+    shouldAutoScroll,
+    autoScroll,
+    forceScrollToBottom
+  } = useAutoScroll({ enabled: true, threshold: 100 });
 
-  // Auto-scroll to bottom when new messages are added
+  // Auto-scroll when messages change
   useEffect(() => {
-    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
-  }, [messages]);
+    autoScroll();
+  }, [messages, autoScroll]);
+
+  // Force scroll when loading starts
+  useEffect(() => {
+    if (isLoading) {
+      forceScrollToBottom();
+    }
+  }, [isLoading, forceScrollToBottom]);
 
   // Set client flag and load initial session
   useEffect(() => {
@@ -198,6 +217,10 @@ export function ChatContainer({ className }: ChatContainerProps) {
 
   const handleNewSession = async () => {
     try {
+      // Clear any existing error states
+      setError(null);
+      setIsLoading(false);
+      
       // Reset chatbot session
       chatbotAPI.resetSession();
       
@@ -214,7 +237,10 @@ export function ChatContainer({ className }: ChatContainerProps) {
         createdAt: new Date(),
       };
       
+      // Clear the current messages to show empty state
+      setMessages([]);
       setCurrentSession(newSession);
+      
       try {
         ChatStorage.addChatSession(newSession);
         ChatStorage.setCurrentSession(newSession);
@@ -327,7 +353,7 @@ export function ChatContainer({ className }: ChatContainerProps) {
         "flex flex-col h-full transition-all duration-300",
         isSidebarOpen && "lg:ml-64",
         className
-      )}>
+      )} ref={containerRef}>
         {/* Header */}
         <div className="glass-card m-4 rounded-2xl border border-white/10">
           <div className="flex items-center justify-between p-4">

@@ -157,7 +157,7 @@ export function ChatSidebar({
           </div>
 
           {/* Sessions List */}
-          <div className="flex-1 overflow-y-auto p-2">
+          <div className="flex-1 overflow-y-auto chat-scrollbar p-2">
             {sessions.length === 0 ? (
               <div className="text-center py-8 text-white/60">
                 <History size={48} className="mx-auto mb-4 text-white/30" />

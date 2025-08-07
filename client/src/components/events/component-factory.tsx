@@ -185,8 +185,8 @@ export class EventComponentFactory {
     'cv_preview': CVPreviewComponent
   };
 
-  static createComponent(event: ParsedEvent, isDetailedView: boolean = true): React.ReactElement {
-    console.log('Creating component for event:', event, 'Detailed view:', isDetailedView);
+  static createComponent(event: ParsedEvent, isDetailedView: boolean = true, isNewQuery: boolean = false): React.ReactElement {
+    console.log('Creating component for event:', event, 'Detailed view:', isDetailedView, 'New query:', isNewQuery);
     
     // Choose the appropriate component map based on view mode
     const eventComponentMap = isDetailedView 
@@ -216,6 +216,15 @@ export class EventComponentFactory {
       if (ToolComponent && ToolComponent !== DefaultEventComponent) {
         console.log('Using specialized tool component');
         return <ToolComponent event={event} />;
+      }
+    }
+    
+    // For tool calls, pass the isNewQuery prop
+    if (event.type === 'tool_call') {
+      const ToolCallComponent = eventComponentMap[event.type];
+      if (ToolCallComponent) {
+        console.log('Using ToolCallComponent with isNewQuery:', isNewQuery);
+        return <ToolCallComponent event={event} isNewQuery={isNewQuery} />;
       }
     }
     

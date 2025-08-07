@@ -20,6 +20,13 @@ export const MessageBubble: React.FC<{ message: ChatMessage }> = ({ message }) =
   }, [message.events]);
 
   const isAssistant = message.role === 'assistant';
+  
+  // Check if this is a simple response (just text, no complex tools)
+  const isSimple = isAssistant && parsedEvents.length === 1 && parsedEvents[0].type === 'text_response';
+  const simpleText = isSimple ? parsedEvents[0].data.text?.trim() : null;
+
+  // Check if this is a new query (has timestamp and is recent)
+  const isNewQuery = message.timestamp && typeof message.timestamp === 'number' && (Date.now() - (message.timestamp * 1000)) < 10000; // Within last 10 seconds
 
   return (
     <div className={`flex ${isAssistant ? 'justify-start' : 'justify-end'} mb-6 fade-in`}>
@@ -45,22 +52,31 @@ export const MessageBubble: React.FC<{ message: ChatMessage }> = ({ message }) =
         
         {/* Message Content */}
         <div className="space-y-3">
-          {/* Always show text content if available */}
-          {/* {message.content && message.content.trim() && (
+          {/* For simple responses, show only the text */}
+          {isSimple && simpleText ? (
             <div className="prose prose-sm max-w-none">
-              <p className={`leading-relaxed whitespace-pre-wrap ${
-                isAssistant ? 'text-white' : 'text-white/90'
-              }`}>
-                {message.content}
+              <p className="text-white leading-relaxed whitespace-pre-wrap">
+                {simpleText}
               </p>
             </div>
-          )} */}
-          
-          {/* Show rich events if available */}
-          {parsedEvents.length > 0 && (
-            <div className="mt-4">
-              <InteractiveEventTimeline events={parsedEvents} />
-            </div>
+          ) : (
+            <>
+              {/* Always show text content if available */}
+              {message.content && message.content.trim() && !isAssistant && (
+                <div className="prose prose-sm max-w-none">
+                  <p className="leading-relaxed whitespace-pre-wrap text-white/90">
+                    {message.content}
+                  </p>
+                </div>
+              )}
+              
+              {/* Show rich events if available */}
+              {parsedEvents.length > 0 && (
+                <div className="mt-4">
+                  <InteractiveEventTimeline events={parsedEvents} isNewQuery={isNewQuery} />
+                </div>
+              )}
+            </>
           )}
         </div>
 

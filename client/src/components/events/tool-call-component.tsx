@@ -1,42 +1,62 @@
 'use client';
+import React, { useState, useEffect } from 'react';
 import { ParsedEvent } from '@/types/events';
-import { Wrench, Loader2 } from 'lucide-react';
+import { Clock, CheckCircle } from 'lucide-react';
 
-export const ToolCallComponent: React.FC<{ event: ParsedEvent }> = ({ event }) => {
+interface ToolCallComponentProps {
+  event: ParsedEvent;
+  isNewQuery?: boolean;
+}
+
+export const ToolCallComponent: React.FC<ToolCallComponentProps> = ({ event, isNewQuery = false }) => {
+  const [isCalling, setIsCalling] = useState(isNewQuery); // Only start in calling state for new queries
+  const [isFinished, setIsFinished] = useState(!isNewQuery); // Start finished for existing queries
+  
   const toolName = event.toolType || 'Unknown Tool';
   
-  // Convert tool name from snake_case to Title Case
   const formatToolName = (name: string) => {
     return name
       .split('_')
       .map(word => word && word.length > 0 ? word.charAt(0).toUpperCase() + word.slice(1) : '')
       .join(' ');
   };
-  
-  return (
-    <div className="space-y-4">
-      <div className="glass-event border border-blue-400/20 rounded-xl p-4">
-        <div className="flex items-center gap-3">
-          <div className="relative">
-            <Wrench className="h-5 w-5 text-blue-400" />
-            <Loader2 className="h-3 w-3 text-blue-300 animate-spin absolute -top-1 -right-1" />
-          </div>
-          <div className="flex-1">
-            <h3 className="font-semibold text-blue-300">
-              Calling {formatToolName(toolName)}...
-            </h3>
-            <p className="text-sm text-blue-200">
-              Please wait while the tool is executing
-            </p>
-          </div>
-        </div>
-        
-        <div className="mt-3 flex space-x-1">
-          <div className="w-2 h-2 bg-blue-400 rounded-full animate-bounce"></div>
-          <div className="w-2 h-2 bg-blue-400 rounded-full animate-bounce" style={{ animationDelay: '0.1s' }}></div>
-          <div className="w-2 h-2 bg-blue-400 rounded-full animate-bounce" style={{ animationDelay: '0.2s' }}></div>
+
+  useEffect(() => {
+    // Only simulate tool calling for new queries
+    if (!isNewQuery) {
+      return;
+    }
+
+    // Simulate tool calling for 1 second
+    const callingTimer = setTimeout(() => {
+      setIsCalling(false);
+      setIsFinished(true);
+    }, 1000);
+
+    return () => clearTimeout(callingTimer);
+  }, [isNewQuery]);
+
+  if (isCalling) {
+    return (
+      <div className="glass-event p-3 rounded-xl border border-blue-400/20 animate-fade-in">
+        <div className="flex items-center gap-2 text-blue-300">
+          <Clock className="h-4 w-4 animate-pulse" />
+          <span className="text-sm">Calling {formatToolName(toolName)}...</span>
         </div>
       </div>
-    </div>
-  );
+    );
+  }
+
+  if (isFinished) {
+    return (
+      <div className="glass-event p-3 rounded-xl border border-green-400/20 animate-fade-in">
+        <div className="flex items-center gap-2 text-green-300">
+          <CheckCircle className="h-4 w-4" />
+          <span className="text-sm">{formatToolName(toolName)} finished</span>
+        </div>
+      </div>
+    );
+  }
+
+  return null;
 }; 
